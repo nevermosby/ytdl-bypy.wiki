@@ -11,5 +11,6 @@ Welcome to the ytdl-bypy wiki!
 # 如何使用
 
 # 实现功能
+[实现功能及示例截图](https://github.com/nevermosby/ytdl-bypy/wiki/%E5%AE%9E%E7%8E%B0%E5%8A%9F%E8%83%BD)
 
 # 重点难点
