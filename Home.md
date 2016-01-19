@@ -10,8 +10,9 @@
 
 # 实现方式
 - 整体设计
-  
-  在美国地区的VM上下载YouTube视频，通过Docker和GPN连接北京地区的VM，上传下载好的视频到国内网盘，这样就可以随时随地观看了。整个过程，通过hubot在flowdock上，浏览器和手机客户端都可以触发，支持并发请求。
+  - 在**`首都在线`**上，创建两个Linux VM，一个在美国地区，另一个在国内（我们使用了北京），并且把它们置于**`首都在线`**提供的**`GPN`**直连网络里。
+  - 在美国地区的VM上下载YouTube视频，通过Docker和**`GPN`**连接北京地区的VM，上传下载好的视频到国内网盘，这样就可以随时随地观看了。
+  - 整个过程，通过hubot在flowdock上，浏览器和手机客户端都可以触发，支持并发请求。
 
 - 下载YouTube视频
   
@@ -33,8 +34,9 @@
 
   将上面两个Docker Container（下载和上传）配置在通过一个Overlay的network下，这样他们就可以在service层互相通信了。
   
-- hubot
-- bypy
+- 通过hubot接受请求
+
+  以上为后端的实现，为了方便地触发下载-上传任务，我们选择使用hubot来接受前台请求，用户可以直接在具有hubot的聊天协作平台（我们使用了flowdock）上，以发消息的方式提交请求。我们使用docker+nodejs搭建了一个[web server](https://github.com/nevermosby/start-to-know)接受请求并触发下载-上传任务。
 
 # 如何使用
 - hubot to send request
