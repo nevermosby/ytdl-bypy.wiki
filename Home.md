@@ -11,7 +11,7 @@
 # 实现方式
 - 整体设计
   
-  在美国地区的VM上下载YouTube视频，通过Docker和GPN连接北京地区的VM，上传下载好的视频。整个过程，通过hubot在flowdock上，浏览器和手机客户端都可以触发，支持并发请求。
+  在美国地区的VM上下载YouTube视频，通过Docker和GPN连接北京地区的VM，上传下载好的视频到国内网盘，这样就可以随时随地观看了。整个过程，通过hubot在flowdock上，浏览器和手机客户端都可以触发，支持并发请求。
 
 - 下载YouTube视频
   
@@ -25,7 +25,14 @@
 
   也把这个上传过程Docker化，写了相应的[Dockerfile](https://github.com/nevermosby/ytdl-bypy/blob/upload/Dockerfile-upload)，build出相应的image，包含了bypy工具，就可以直接使用。为了能够获取更好的上传速度，使用在北京地区的VM，运行`Docker Run`这个image。
 
-- swarm/overlay
+- 通过Docker Machine/Swarm建立跨host的通信
+
+  Docker在1.9之后，重新实现了network组件，提供了Overlay的网络模式，配合Docker Swarm可以实现跨host的通信，详情参见[link](https://docs.docker.com/engine/userguide/networking/get-started-overlay/)。
+  
+  为了方便管理Docker Swarm，我们使用Docker Machine来创建Docker Swarm，即直接在首都在线提供的VM上，使用Docker Machine创建Docker Host(安装Docker Engine，以及配置它使用TLS验证来运行Docker Engine，这样，可以远程访问这台VM上的Docker Engine)以及Docker Swarm。
+
+  将上面两个Docker Container（下载和上传）配置在通过一个Overlay的network下，这样他们就可以在service层互相通信了。
+  
 - hubot
 - bypy
 
